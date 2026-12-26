@@ -20,8 +20,9 @@ from PyQt5.QtGui import (
 from PyQt5.QtWidgets import QWidget, QToolButton
 
 from ui import original_style
+from core.res import res_path
 
-RES_DIR = os.path.join(os.path.dirname(__file__), "..", "resources", "toolbar")
+RES_DIR = res_path("toolbar")
 
 # 原版实测尺寸（4 倍放大图 208x1392 / 224x1392 反推）
 BAR_W = 52

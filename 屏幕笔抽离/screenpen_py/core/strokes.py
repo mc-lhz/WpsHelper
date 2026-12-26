@@ -274,12 +274,11 @@ class StrokeRenderer:
     @staticmethod
     def _render_stamp(painter, stroke):
         """印章笔：沿轨迹间隔盖章（原版 HHStampStrokeAction + Stamp01.png 资源）。"""
-        import os
+        from core.res import res_path
         painter.save()
         painter.setRenderHint(QPainter.Antialiasing, True)
         pts = stroke.points
-        stamp_path = os.path.join(os.path.dirname(__file__), "..", "resources",
-                                  "penbox", "ID_HH_EDIT_STROKE_STAMP01.png")
+        stamp_path = res_path("penbox", "ID_HH_EDIT_STROKE_STAMP01.png")
         spacing = max(20, int(stroke.base_width * 4))
         count = 0
         for p in pts:
@@ -297,11 +296,10 @@ class StrokeRenderer:
     @staticmethod
     def _render_texture(painter, stroke):
         """纹理笔：用原版 Texture01.jpg 图案填充笔迹（原版 HHTextureStrokeAction）。"""
-        import os
+        from core.res import res_path
         painter.save()
         painter.setRenderHint(QPainter.Antialiasing, True)
-        texture_path = os.path.join(os.path.dirname(__file__), "..", "resources",
-                                    "penbox", "ID_HH_EDIT_STROKE_TEXTURE01.jpg")
+        texture_path = res_path("penbox", "ID_HH_EDIT_STROKE_TEXTURE01.jpg")
         outline = StrokeRenderer._outline_path(stroke.points, stroke.base_width)
         if os.path.exists(texture_path):
             from PyQt5.QtGui import QPixmap

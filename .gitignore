@@ -15,6 +15,9 @@ __pycache__/
 # 构建输出
 bin/
 obj/
+build/
+dist/
+屏幕笔抽离/release/
 # 临时文件
 *.log
 *.tmp

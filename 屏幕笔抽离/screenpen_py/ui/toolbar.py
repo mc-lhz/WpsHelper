@@ -21,9 +21,10 @@ from core.strokes import (
     PEN_BRUSH, PEN_CHALK, PEN_FLUORESCENT, PEN_LASER, PEN_GEOMETRY, PEN_ERASER,
     PEN_PAI, PEN_SMOOTH, PEN_STAMP, PEN_TEXTURE, PEN_GESTURE,
 )
+from core.res import res_root, res_path
 
-RES = os.path.join(os.path.dirname(__file__), "..", "resources")
-TOOLBAR_RES = os.path.join(RES, "toolbar")
+RES = res_root()
+TOOLBAR_RES = res_path("toolbar")
 
 # 笔型 → 原版图标（11 种，顺序对齐 useractioninfo.ini）
 PEN_ICONS = {

@@ -17,7 +17,9 @@ original_style.py —— 直接复用 HiteWPSHelper 原版样式表
 import json
 import os
 
-STYLE_DIR = os.path.join(os.path.dirname(__file__), "..", "resources", "style")
+from core.res import res_path
+
+STYLE_DIR = res_path("style")
 CONST_FILE = os.path.join(STYLE_DIR, "style_constants.json")
 
 _DEFAULTS = {
